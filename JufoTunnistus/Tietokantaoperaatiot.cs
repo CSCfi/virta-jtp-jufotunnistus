@@ -559,6 +559,22 @@ namespace Jufo_Tunnistus
             SqlConn.Sulje();
         }
 
+        public void Paivita_jufot_sa_tauluun_tyhja_jufoluokka(string taulu_julkaisut_temp)
+        {
+            SqlConn.Avaa();
+            SqlConn.cmd.CommandText = @"
+                UPDATE t
+                SET 
+                    t.JufoTunnus = t2.JufoTunnus
+                    ,t.JufoLuokkaKoodi = NULL
+                FROM julkaisut_ods.dbo.SA_Julkaisut t
+                INNER JOIN " + taulu_julkaisut_temp + " t2 on t2.JulkaisunTunnus = t.JulkaisunTunnus " +
+                "WHERE (t2.JufoTunnus IS NOT NULL " +
+                "AND t.julkaisutyyppikoodi IN ('B1','B2','B3','D1','D2','D3','D4','D5','D6','E1','E2','E3'))";
+            SqlConn.cmd.ExecuteNonQuery();
+            SqlConn.Sulje();
+        }
+
     }
 
 }

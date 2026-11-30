@@ -225,8 +225,13 @@ namespace Jufo_Tunnistus
             // Tunnistetut tiedot julkaisut_temp-tauluun
             tietokantaoperaatiot.Paivita_jufot_julkaisut_temp_tauluun(taulu_julkaisut_temp, taulu_jufot_temp);
 
+           
             // Tunnistetut tiedot sa-tauluun
             tietokantaoperaatiot.Paivita_jufot_sa_tauluun(taulu_julkaisut_temp);
+
+            // Tunnistetut tiedot sa-tauluun ilman jufoluokkaa ('B1','B2','B3','D1','D2','D3','D4','D5','D6','E1','E2','E3')    
+            tietokantaoperaatiot.Paivita_jufot_sa_tauluun_tyhja_jufoluokka(taulu_julkaisut_temp);
+
 
 
 
